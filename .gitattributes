@@ -1,0 +1,2 @@
+exemples/*.txt text eol=lf
+*.bat text eol=crlf
