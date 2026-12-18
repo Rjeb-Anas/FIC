@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'self'; script-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Comparer deux fichiers | File Integrity Checker</title>
+  <meta name="description" content="Comparez les empreintes SHA-256 de deux fichiers avec PHP, sans base de données ni historique.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <svg width="34" height="38" viewBox="0 0 36 40" aria-hidden="true">
+        <path d="M18 1 34 7v12q0 12-16 20Q2 31 2 19V7Z" fill="#087c70"/>
+        <path d="m10 19 6 6 11-12" stroke="white" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      File Integrity Checker <span class="badge">SHA-256</span>
+    </div>
+  </header>
+  <main>
+    <h1>Comparer deux fichiers</h1>
+    <p>Choisis les fichiers un par un ou dépose les deux ensemble dans une zone.</p>
+    <section class="card" aria-label="Comparaison">
+      <div class="grille">
+        <label>Premier fichier
+          <span class="zone">
+            <input type="file" multiple aria-label="Choisir le premier fichier ou les deux fichiers">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path id="document" d="M23 3H10a3 3 0 0 0-3 3v28a3 3 0 0 0 3 3h20a3 3 0 0 0 3-3V13L23 3v10h10M20 30V18m-5 5 5-5 5 5"/>
+            </svg>
+            <strong>Choisir un fichier</strong>
+            <small>Tous formats · 10 Mo maximum</small>
+          </span>
+        </label>
+        <label>Deuxième fichier
+          <span class="zone">
+            <input type="file" multiple aria-label="Choisir le deuxième fichier ou les deux fichiers">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#document"/></svg>
+            <strong>Choisir un fichier</strong>
+            <small>Tous formats · 10 Mo maximum</small>
+          </span>
+        </label>
+      </div>
+      <div class="actions">
+        <button id="comparer" aria-describedby="confidentialite">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-4-4m5 14H4l4 4"/></svg>
+          <span>Comparer les fichiers</span>
+        </button>
+        <button id="reset">Réinitialiser</button>
+      </div>
+      <div id="erreur" role="alert"></div>
+      <div id="resultat" hidden role="status">
+        <h2></h2>
+        <div class="grille">
+          <div><b></b><code></code></div>
+          <div><b></b><code></code></div>
+        </div>
+      </div>
+      <noscript>Active JavaScript pour comparer les deux fichiers.</noscript>
+    </section>
+    <footer id="confidentialite">
+      <svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M4 8V5a4 4 0 0 1 8 0v3m-4 3v3"/></svg>
+      Les deux fichiers sont envoyés au serveur PHP pour la comparaison. Évite les documents confidentiels.
+    </footer>
+  </main>
+</body>
+</html>
